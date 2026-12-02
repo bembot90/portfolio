@@ -1,0 +1,26 @@
+---
+title: "Five Years Solo-Building Tinytown with Flutter, Rust & SurrealDB"
+excerpt: "What I learned jumping from Senior UX Designer at Google to shipping cross-platform mobile apps and distributed microservices."
+date: "2026-08-20"
+tags: ["RUST", "FOUNDER"]
+---
+
+## From Design Specs to Production Systems
+
+When I left Google in 2020, my goal was simple: stop handing off prototypes and start shipping complete products end-to-end. Tinytown became the vehicle for that transition—forcing me to learn everything from state management and map rendering in Flutter to async Rust microservices.
+
+<ArchitectureDiagram
+  nodes={[
+    { label: "MOBILE + WEB", value: "Flutter + Dart" },
+    { label: "API CONTRACT", value: "gRPC + Protobuf" },
+    { label: "SERVICES", value: "Rust + Axum + SurrealDB" }
+  ]}
+/>
+
+## Why Protobuf Contracts Matter Even Solo
+
+Even as a team of one, defining strict schemas using the [Google API Design Guide](https://cloud.google.com/apis/design) paid massive dividends. Generating strongly-typed Dart clients and Rust server stubs from the same `.proto` source eliminated an entire class of integration bugs whenever I refactored a feature months later.
+
+## Designing While Engineering
+
+Working directly in production code changes how you design. Micro-interactions that take hours to approximate in prototyping tools often take ten minutes to feel out in Flutter or React—and constraints from real latency and geospatial queries push the UI toward calmer, more honest patterns.

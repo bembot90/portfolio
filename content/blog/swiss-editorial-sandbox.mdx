@@ -1,0 +1,31 @@
+---
+title: "Why I Rebuilt My Portfolio as a Swiss Editorial Sandbox"
+excerpt: "Notes on stark hairline grids, Tanker display typography, interactive Three.js work pieces, and designing directly in code."
+date: "2026-11-12"
+tags: ["DESIGN ENG", "INTERACTIVE"]
+---
+
+## Restraint as a Canvas
+
+Every few years I rebuild my portfolio from scratch. This time I wanted a space that feels calm enough to read long-form essays in, yet tactile enough to showcase engineering craft—pairing **Tanker** display typography with **Geist**, **Geist Mono**, and crisp `1px` hairline dividers across pure black and pure white modes.
+
+## Variable-Driven Tokens From Figma to CSS
+
+Every surface, ink, and hairline border maps 1:1 from the Figma `Theme` variable collection into CSS custom properties:
+
+```css title="app/globals.css"
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: #fafafa;
+  --text-primary: #000000;
+  --border-hairline: #e4e4e7;
+}
+```
+
+<Callout title="SINGLE SOURCE OF TRUTH">
+  Keeping semantic token names identical across Figma variables and Tailwind CSS v4 custom properties eliminates translation drift between design mocks and production components.
+</Callout>
+
+## Zero-Database Social Comments with AT Protocol
+
+Instead of bolting a database onto a static personal site, every blog post can link directly to a Bluesky thread via frontmatter (`bskyPostUrl`). Next.js fetches live likes, reposts, and nested replies from `public.api.bsky.app` with 5-minute ISR caching—keeping discussions open and portable.

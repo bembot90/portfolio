@@ -1,26 +1,66 @@
 import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono } from 'next/font/google'
 import localFont from 'next/font/local'
-import './globals.css'
-import { Header } from './header'
-import { Footer } from './footer'
 import { ThemeProvider } from 'next-themes'
+import './globals.css'
+import { NavBar } from '@/components/layout/nav-bar'
+import { Footer } from '@/components/layout/footer'
+import { SITE_DESCRIPTION, SITE_TITLE, WEBSITE_URL } from '@/lib/constants'
+
+const geistSans = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist-sans',
+  display: 'swap',
+})
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+})
+
+const tanker = localFont({
+  src: '../public/fonts/Tanker-Regular.woff2',
+  variable: '--font-tanker',
+  weight: '400',
+  display: 'swap',
+})
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#ffffff',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+  ],
 }
 
 export const metadata: Metadata = {
-  title: 'Alberto Vildosola',
-  description: 'Product Designer, Engineer. Founder of Tinytown',
+  metadataBase: new URL(WEBSITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s — ${SITE_TITLE}`,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    types: {
+      'application/rss+xml': `${WEBSITE_URL}/rss.xml`,
+    },
+  },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: WEBSITE_URL,
+    siteName: SITE_TITLE,
+    type: 'website',
+    images: [`/og?title=${encodeURIComponent(SITE_TITLE)}&subtitle=${encodeURIComponent('UX Design Engineer — Seattle, WA')}`],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 }
-
-const satoshi = localFont({
-  src: '../public/fonts/Satoshi-Variable.woff2',
-  variable: '--font-satoshi',
-  display: 'swap',
-})
 
 export default function RootLayout({
   children,
@@ -28,22 +68,22 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${satoshi.className} bg-white text-lg font-medium tracking-tight text-zinc-500 antialiased dark:bg-zinc-950 dark:text-zinc-400`}
-      >
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${tanker.variable}`}
+    >
+      <body className="min-h-screen bg-canvas text-ink antialiased">
         <ThemeProvider
-          enableSystem={true}
           attribute="class"
-          storageKey="theme"
           defaultTheme="dark"
+          enableSystem={false}
+          storageKey="alberto-theme"
         >
-          <div className="flex min-h-screen w-full flex-col">
-            <div className="relative mx-auto w-full max-w-screen-sm flex-1 px-4 pt-20">
-              <Header />
-              {children}
-              <Footer />
-            </div>
+          <div className="flex min-h-screen flex-col">
+            <NavBar />
+            <main className="flex-1">{children}</main>
+            <Footer />
           </div>
         </ThemeProvider>
       </body>

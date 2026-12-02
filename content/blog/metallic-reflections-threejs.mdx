@@ -1,0 +1,35 @@
+---
+title: "Rendering Multi-Color Metallic Reflections in Three.js"
+excerpt: "Using procedural Lightformers, anisotropic micro-roughness, and spring inertia to bring tactile industrial hardware objects into a stark Swiss layout."
+date: "2026-10-18"
+tags: ["THREE.JS", "CRAFT", "INTERACTIVE MDX"]
+---
+
+## Studio Reflections on a Monochrome Grid
+
+When your site is pure black, pure white, and 1px hairlines, color becomes extraordinarily powerful. Rather than spraying gradients behind cards, each work piece gets a single machined dark-metal Three.js sculpture that catches subtle, directional rim reflections from that project’s brand palette.
+
+Try dragging the metallic envelope below and adjusting its PBR material properties in real time:
+
+<LightformerDemo sculpture="gmail" />
+
+## The Lightformer Studio Rig
+
+Instead of shipping multi-megabyte HDRI environment maps, `@react-three/drei` lets us compose procedural light panels inside `<Environment>`. Each project gets a four-light studio recipe tuned to its signature brand colors:
+
+```tsx title="components/three/metallic-stage.tsx"
+<Environment resolution={256} frames={1}>
+  <Lightformer form="rect" intensity={2.4} color="#EA4335" position={[-4, 2, 2]} />
+  <Lightformer form="rect" intensity={2.0} color="#4285F4" position={[4, 3, -1]} />
+  <Lightformer form="ring" intensity={1.8} color="#FBBC05" position={[0, -3, 3]} />
+  <Lightformer form="rect" intensity={1.6} color="#34A853" position={[0, 4, -2]} />
+</Environment>
+```
+
+<Callout title="PERFORMANCE NOTE · FRAMES={1}">
+  Setting <code>frames={1}</code> on drei’s <code>&lt;Environment&gt;</code> bakes the procedural Lightformer cubemap once on mount instead of every frame—keeping 60fps effortless even on mobile GPUs. Combined with an <code>IntersectionObserver</code> that pauses offscreen canvases, multiple WebGL stages coexist cleanly on one page.
+</Callout>
+
+## Drop-In GLB Upgrade Path
+
+Procedural geometry (`ExtrudeGeometry`, `TorusGeometry`, and canvas bump textures for micro-perforations and knurling) gets a site live in kilobytes. Whenever I want to swap in a high-poly Cinema 4D or Blender model, passing a `modelUrl` prop loads the `.glb` through `useGLTF` and inherits the exact same obsidian PBR material and Lightformer rig automatically.

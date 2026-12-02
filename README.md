@@ -1,50 +1,45 @@
-# Portfolio - Installation Guide
+# alberto.page — Portfolio v2
 
-## Prerequisites
+Personal portfolio and writing site for **Alberto Vildosola** built with a stark Swiss editorial aesthetic, Tanker + Geist + Geist Mono typography, interactive Three.js metallic sculptures, and zero-database Bluesky AT Protocol comments.
 
-- Node.js 20.x or later
-- Git
+## Stack
 
-## Installation Steps
+- **Framework:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4
+- **Typography:** `Tanker` (local `.woff2`), `Geist` & `Geist Mono` (`next/font/google`)
+- **3D WebGL:** `three`, `@react-three/fiber`, `@react-three/drei` (procedural metallic geometry + colored `<Lightformer>` studio rigs + drop-in `.glb` support)
+- **MDX & Code:** `next-mdx-remote`, `gray-matter`, `rehype-pretty-code` (Shiki dual themes), `remark-gfm`, `rehype-slug`
+- **Social:** Public Bluesky AT Protocol API (`public.api.bsky.app`) for live likes, reposts, and nested replies
+- **Motion:** `motion` for smooth accordion and scroll progress transitions
 
-1. **Install dependencies**
+## Development
 
-   ```bash
-   npm install
-   ```
+Use Node 24 (`.nvmrc`) and `pnpm`:
 
-2. **Run the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-3. **Add your blog posts**
-
-Create a new .mdx file for each blog post inside the app/blog folder. For example:
-app/blog/your-article-slug/page.mdx.
-
-Example blog post structure in .mdx:
-
-```mdx
-# Your Article Title
-
-Introduction
-
-Your content here...
-
-## Code Examples
-
-// Example code block here...
+```bash
+pnpm install
+pnpm dev
 ```
 
-**Note:** You can use all MDX features, including React components, in your blog posts.
+## Authoring Content
 
-4. **Project Structure**
+### New Blog Post (`content/blog/<slug>.mdx`)
 
-For a better understanding of the Next.js project structure, refer to the [Next.js](https://nextjs.org/docs/app/getting-started/project-structure) documentation.
+```mdx
+---
+title: "Post Title"
+excerpt: "One-sentence summary."
+date: "2026-12-02"
+tags: ["DESIGN ENG", "CRAFT"]
+bskyPostUrl: "https://bsky.app/profile/bembot.bsky.social/post/..."
+---
+```
 
-5. **Additional Features**
+Once `bskyPostUrl` is added, likes, reposts, and nested replies automatically sync from Bluesky with 5-minute ISR caching.
 
-Want to add more animated components?
-Check out [Motion-Primitives](https://motion-primitives.com/) for additional animation components and templates.
+### Custom 3D `.glb` Models
+
+Featured work pieces render procedural metallic sculptures by default. To swap in a custom Cinema 4D or Blender model, drop the file in `public/models/<slug>.glb` and add `modelUrl: "/models/<slug>.glb"` to the project's frontmatter in `content/work/<slug>.mdx`.
+
+### Resume PDF
+
+Place your exported resume PDF at `public/alberto-vildosola-resume.pdf` to wire up the **Download Resume PDF ↓** button on Home.

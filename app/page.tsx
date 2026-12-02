@@ -1,178 +1,263 @@
-'use client'
-import { motion } from 'motion/react'
-import { Spotlight } from '@/components/ui/spotlight'
-import { Magnetic } from '@/components/ui/magnetic'
-import { PROJECTS, WORK_EXPERIENCE, EMAIL, SOCIAL_LINKS } from './data'
 import Image from 'next/image'
+import Link from 'next/link'
+import { getAllPosts, getFeaturedWork } from '@/lib/content'
+import { getBlueskyThread } from '@/lib/bluesky'
+import { EMAIL } from '@/lib/constants'
+import { FeaturedProjectCard } from '@/components/work/featured-project-card'
+import { ExperienceAccordion } from '@/components/work/experience-accordion'
+import { HeartIcon } from '@/components/icons/heart-icon'
 
-const VARIANTS_CONTAINER = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-}
+export default async function HomePage() {
+  const featuredWork = getFeaturedWork()
+  const latestPosts = getAllPosts().slice(0, 3)
 
-const VARIANTS_SECTION = {
-  hidden: { opacity: 0, y: 20, filter: 'blur(8px)' },
-  visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
-}
-
-const TRANSITION_SECTION = {
-  duration: 0.3,
-}
-
-function MagneticSocialLink({
-  children,
-  link,
-}: {
-  children: React.ReactNode
-  link: string
-}) {
-  return (
-    <Magnetic springOptions={{ bounce: 0 }} intensity={0.3}>
-      <a
-        href={link}
-        className="group relative inline-flex shrink-0 items-center gap-[1px] rounded-full bg-zinc-50 px-2.5 py-1 text-sm transition-colors duration-200 hover:bg-zinc-950 hover:text-zinc-50 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-white dark:hover:text-zinc-900"
-      >
-        {children}
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 15 15"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-3 w-3"
-        >
-          <path
-            d="M3.64645 11.3536C3.45118 11.1583 3.45118 10.8417 3.64645 10.6465L10.2929 4L6 4C5.72386 4 5.5 3.77614 5.5 3.5C5.5 3.22386 5.72386 3 6 3L11.5 3C11.6326 3 11.7598 3.05268 11.8536 3.14645C11.9473 3.24022 12 3.36739 12 3.5L12 9.00001C12 9.27615 11.7761 9.50001 11.5 9.50001C11.2239 9.50001 11 9.27615 11 9.00001V4.70711L4.35355 11.3536C4.15829 11.5488 3.84171 11.5488 3.64645 11.3536Z"
-            fill="currentColor"
-            fillRule="evenodd"
-            clipRule="evenodd"
-          ></path>
-        </svg>
-      </a>
-    </Magnetic>
+  // Fetch Bluesky counts in parallel for latest posts (gracefully null if unlinked)
+  const postThreads = await Promise.all(
+    latestPosts.map((p) => getBlueskyThread(p.bskyPostUrl)),
   )
-}
 
-export default function Personal() {
   return (
-    <motion.main
-      className="space-y-24"
-      variants={VARIANTS_CONTAINER}
-      initial="hidden"
-      animate="visible"
-    >
-      <motion.section
-        variants={VARIANTS_SECTION}
-        transition={TRANSITION_SECTION}
-      >
-        <div className="flex-1">
-          <p>Hi there!</p>
-
-          <p>
-            I'm Alberto, a UX Design Engineer and founder of{' '}
-            <a href="https://about.tinytown.app">Tinytown</a> based in Seattle,
-            WA.
-          </p>
-          <br />
-          <p>
-            I've worked with a variety of companies, from startups like{' '}
-            <a href="https://www.quilt.com/">Quilt</a>, and{' '}
-            <a href="https://home.nest.com/">Nest</a> to large companies like{' '}
-            <a href="https://google.com">Google</a>, and have extensive
-            experience in both design and engineering. I love to create products
-            that are not only functional but also beautiful and enjoyable to
-            use.
-          </p>
-        </div>
-      </motion.section>
-
-      <motion.section
-        variants={VARIANTS_SECTION}
-        transition={TRANSITION_SECTION}
-      >
-        <h3 className="text-title mb-5">Selected Projects</h3>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {PROJECTS.map((project) => (
-            <a
-              href={project.link}
-              key={project.name}
-              className="group relative space-y-2 text-center"
-            >
-              <div className="relative h-[160px] rounded-2xl p-1 ring-2 ring-zinc-200/50 ring-inset dark:ring-zinc-800/50">
+    <div className="w-full">
+      {/* 1. Centered Editorial Hero — 72x72 zoomed portrait + name lockup + 740px bio */}
+      <section>
+        <div className="mx-auto flex w-full max-w-[1440px] justify-center px-6 py-16 sm:px-12 md:py-[72px] lg:px-32">
+          <div className="flex w-full max-w-[740px] flex-col gap-3">
+            <div className="flex items-center gap-5">
+              <div className="relative h-[72px] w-[72px] shrink-0 overflow-hidden border border-hairline bg-surface">
                 <Image
-                  src={project.image}
-                  alt={project.name}
-                  style={{ objectFit: 'none', height: '100%' }}
+                  src="/me.jpg"
+                  alt="Black and white portrait of Alberto Vildosola"
                   fill
+                  priority
+                  sizes="72px"
+                  className="scale-[1.12] object-cover object-top"
                 />
               </div>
-              <div className="px-1">
-                <div className="text-subtitle group relative inline-block">
-                  {project.name}
-                  <span className="absolute bottom-0.5 left-0 block h-[2px] w-full max-w-0 bg-zinc-900 transition-all duration-200 group-hover:max-w-full dark:bg-white"></span>
-                </div>
-                <p className="text-base">{project.description}</p>
-              </div>
-            </a>
-          ))}
-        </div>
-      </motion.section>
 
-      <motion.section
-        variants={VARIANTS_SECTION}
-        transition={TRANSITION_SECTION}
-      >
-        <h3 className="text-title mb-5">Work Experience</h3>
-        <div className="flex flex-col space-y-2">
-          {WORK_EXPERIENCE.map((job) => (
-            <div
-              className="relative overflow-hidden rounded-2xl bg-zinc-300/30 p-[1px] dark:bg-zinc-600/30"
-              rel="noopener noreferrer"
-              key={job.id}
-            >
-              <Spotlight
-                className="from-zinc-900 via-zinc-800 to-zinc-700 blur-2xl dark:from-zinc-100 dark:via-zinc-200 dark:to-zinc-50"
-                size={64}
-              />
-              <div className="relative h-full w-full rounded-[15px] bg-white p-4 dark:bg-zinc-950">
-                <div className="relative flex w-full flex-row justify-between">
-                  <div>
-                    <h4 className="text-zinc-900 dark:text-zinc-100">
-                      {job.company}
-                    </h4>
-                    <p className="text-base">{job.title}</p>
-                  </div>
-                  <p className="text-overline">
-                    {job.start} - {job.end}
-                  </p>
-                </div>
+              <div className="flex flex-col gap-1">
+                <h1 className="text-display-card text-ink">ALBERTO VILDOSOLA</h1>
+                <span className="text-mono-label text-ink-muted">
+                  UPDATED DEC 2, 2026
+                </span>
               </div>
             </div>
-          ))}
-        </div>
-      </motion.section>
 
-      <motion.section
-        variants={VARIANTS_SECTION}
-        transition={TRANSITION_SECTION}
-      >
-        <h3 className="text-title mb-5">Connect</h3>
-        <p className="mb-5">
-          Feel free to contact me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        </p>
-        <div className="flex items-center justify-start space-x-3">
-          {SOCIAL_LINKS.map((link) => (
-            <MagneticSocialLink key={link.label} link={link.link}>
-              {link.label}
-            </MagneticSocialLink>
-          ))}
+            <div className="space-y-3 text-[15px] leading-6 text-ink-secondary">
+              <p>I was born in Cuba and now live in Seattle.</p>
+              <p>
+                I’m currently a freelance UX Design Engineer advising startups
+                and building products like{' '}
+                <Link
+                  href="/work/tinytown"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  Tinytown
+                </Link>{' '}
+                and{' '}
+                <a
+                  href="https://lickerboard.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  lickerboard
+                </a>
+                .
+              </p>
+              <p>
+                Previously, I was a Senior UX Designer at Google, where I led
+                design for{' '}
+                <Link
+                  href="/work/keep"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  Google Keep
+                </Link>{' '}
+                and helped define the navigation framework and sidebar for{' '}
+                <Link
+                  href="/work/gmail"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  Gmail
+                </Link>
+                . Before that, I designed smart home products at{' '}
+                <Link
+                  href="/work/nest"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  Nest
+                </Link>
+                , which acquired{' '}
+                <Link
+                  href="/work/revolv"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  Revolv
+                </Link>
+                , where I was the founding designer behind the Revolv Hub and
+                mobile apps.
+              </p>
+              <p>
+                I enjoy bridging design and full-stack engineering to build
+                software that’s both functional and enjoyable to use, working
+                with teams like{' '}
+                <Link
+                  href="/work/quilt"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  Quilt
+                </Link>
+                ,{' '}
+                <Link
+                  href="/work/taxcredit"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  TaxCredit.ai
+                </Link>
+                ,{' '}
+                <Link
+                  href="/work/passpaw"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  Passpaw
+                </Link>
+                , and{' '}
+                <Link
+                  href="/work/zagaran"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  Zagaran
+                </Link>
+                .
+              </p>
+              <p>
+                You can find me on{' '}
+                <a
+                  href="https://bsky.app/profile/bembot.bsky.social"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  Bluesky
+                </a>{' '}
+                or reach me via{' '}
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  email
+                </a>
+                .
+              </p>
+            </div>
+          </div>
         </div>
-      </motion.section>
-    </motion.main>
+      </section>
+
+      {/* 2. Work — 2x2 Compact Horizontal 3D Metallic Cards */}
+      <section>
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-6 pb-20 sm:px-12 lg:px-32">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-display-section text-ink">WORK</h2>
+            <Link
+              href="/work"
+              className="text-mono-label text-ink-secondary underline decoration-1 underline-offset-4 transition-colors hover:text-ink"
+            >
+              VIEW ALL
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {featuredWork.map((project) => (
+              <FeaturedProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Writing — Latest Blog Posts */}
+      <section>
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-9 px-6 pb-20 sm:px-12 lg:px-32">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-display-section text-ink">WRITING</h2>
+            <Link
+              href="/blog"
+              className="text-mono-label text-ink-secondary underline decoration-1 underline-offset-4 transition-colors hover:text-ink"
+            >
+              VIEW ALL
+            </Link>
+          </div>
+
+          <div className="border border-hairline">
+            {latestPosts.map((post, idx) => {
+              const thread = postThreads[idx]
+              return (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className={`group flex flex-col gap-4 bg-canvas p-6 transition-colors hover:bg-surface md:flex-row md:items-start md:gap-8 ${
+                    idx < latestPosts.length - 1
+                      ? 'border-b border-hairline'
+                      : ''
+                  }`}
+                >
+                  <div className="flex shrink-0 flex-row gap-4 md:w-36 md:flex-col md:gap-1.5">
+                    <span className="text-mono-label text-ink">
+                      {post.displayDate}
+                    </span>
+                    <span className="text-mono-meta text-ink-muted">
+                      {post.readingTime}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col gap-2">
+                    <h3 className="text-[18px] font-medium tracking-tight text-ink">
+                      {post.title}
+                    </h3>
+                    <p className="text-[15px] leading-6 text-ink-secondary">
+                      {post.excerpt}
+                    </p>
+                    {thread && (
+                      <div className="flex items-center gap-2.5 pt-0.5 text-mono-label text-ink-muted">
+                        <span>BLUESKY · {thread.replyCount} REPLIES</span>
+                        <span>·</span>
+                        <span className="flex items-center gap-1">
+                          <HeartIcon size={12} />
+                          <span>{thread.likeCount}</span>
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-2 self-end md:self-center">
+                    <span className="text-lg text-ink transition-transform duration-200 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Experience & Resume */}
+      <section>
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-9 px-6 pb-20 sm:px-12 lg:px-32">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 className="text-display-section text-ink">EXPERIENCE</h2>
+            <a
+              href="/alberto-vildosola-resume.pdf"
+              download
+              className="border border-hairline bg-canvas px-4 py-2.5 text-mono-meta text-ink transition-colors hover:border-hairline-strong hover:bg-surface"
+            >
+              Download Resume PDF ↓
+            </a>
+          </div>
+
+          <ExperienceAccordion />
+        </div>
+      </section>
+    </div>
   )
 }

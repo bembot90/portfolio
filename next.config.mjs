@@ -1,13 +1,23 @@
-import createMDX from '@next/mdx';
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
-};
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'cdn.bsky.app',
+      },
+    ],
+  },
+  async redirects() {
+    return [
+      {
+        source: '/project/:slug',
+        destination: '/work/:slug',
+        permanent: true,
+      },
+    ]
+  },
+}
 
-const withMDX = createMDX({
-  extension: /\.mdx?$/,
-});
-
-export default withMDX(nextConfig);
+export default nextConfig

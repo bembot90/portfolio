@@ -2,42 +2,257 @@
 @plugin '@tailwindcss/typography';
 @custom-variant dark (&:is(.dark *));
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+/* ==========================================================================
+   Swiss Editorial Design Tokens — Mirrors Figma Primitives & Theme Collection
+   ========================================================================== */
+:root {
+  --neutral-0: #ffffff;
+  --neutral-50: #fafafa;
+  --neutral-100: #f4f4f5;
+  --neutral-200: #e4e4e7;
+  --neutral-300: #d4d4d8;
+  --neutral-400: #a1a1aa;
+  --neutral-500: #71717a;
+  --neutral-600: #52525b;
+  --neutral-700: #3f3f46;
+  --neutral-800: #27272a;
+  --neutral-900: #111113;
+  --neutral-950: #09090b;
+  --neutral-1000: #000000;
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+  /* Semantic Theme — Light Mode */
+  --bg-canvas: var(--neutral-0);
+  --bg-surface: var(--neutral-50);
+  --bg-elevated: var(--neutral-100);
+  --bg-inverse: var(--neutral-1000);
+  --text-primary: var(--neutral-1000);
+  --text-secondary: var(--neutral-600);
+  --text-muted: var(--neutral-500);
+  --text-inverse: var(--neutral-0);
+  --border-hairline: var(--neutral-200);
+  --border-hover: var(--neutral-300);
+  --border-strong: var(--neutral-1000);
+}
+
+.dark {
+  /* Semantic Theme — Dark Mode */
+  --bg-canvas: var(--neutral-1000);
+  --bg-surface: var(--neutral-950);
+  --bg-elevated: var(--neutral-900);
+  --bg-inverse: var(--neutral-0);
+  --text-primary: var(--neutral-0);
+  --text-secondary: var(--neutral-400);
+  --text-muted: var(--neutral-500);
+  --text-inverse: var(--neutral-1000);
+  --border-hairline: var(--neutral-800);
+  --border-hover: var(--neutral-700);
+  --border-strong: var(--neutral-0);
+}
+
+@theme inline {
+  --font-display: var(--font-tanker), var(--font-geist-sans), system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-inverse: var(--bg-inverse);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-inverse: var(--text-inverse);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-hover: var(--border-hover);
+  --color-hairline-strong: var(--border-strong);
+}
+
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   * {
-    font-synthesis: none !important;
+    border-color: var(--border-hairline);
   }
 
-  p {
-    a {
-      @apply text-zinc-900 underline dark:text-zinc-300;
-    }
+  ::selection {
+    background-color: var(--bg-inverse);
+    color: var(--text-inverse);
   }
+}
 
-  .text-title {
-    @apply text-2xl font-bold text-zinc-900 dark:text-zinc-100;
-  }
+/* Swiss Editorial Typography Scale */
+.text-display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
 
-  .text-subtitle {
-    @apply text-xl font-semibold text-zinc-900 dark:text-zinc-100;
-  }
+.text-display-section {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
 
-  .text-overline {
-    @apply text-xs font-extrabold uppercase;
-  }
+.text-display-card {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.14;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.text-display-sub {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.text-mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.text-mono-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  letter-spacing: 0.02em;
+}
+
+/* Shiki / rehype-pretty-code dual theme support */
+code[data-theme],
+code[data-theme] span {
+  color: var(--shiki-light);
+}
+
+.dark code[data-theme],
+.dark code[data-theme] span {
+  color: var(--shiki-dark);
+}
+
+figure[data-rehype-pretty-code-figure] {
+  margin: 2rem 0;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+}
+
+figure[data-rehype-pretty-code-figure] figcaption[data-rehype-pretty-code-title] {
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+figure[data-rehype-pretty-code-figure] pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1.25rem;
+  background-color: transparent !important;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+/* Prose refinements for MDX articles & case studies */
+.editorial-prose {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.editorial-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  scroll-margin-top: 6rem;
+}
+
+.editorial-prose h3 {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 6rem;
+}
+
+.editorial-prose p {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.editorial-prose a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.editorial-prose a:hover {
+  opacity: 0.75;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin: 1rem 0;
+  padding-left: 1.25rem;
+}
+
+.editorial-prose li {
+  margin: 0.375rem 0;
+}
+
+.editorial-prose strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.editorial-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 0.1rem 0.35rem;
+}
+
+.editorial-prose blockquote {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 1.25rem;
+  margin: 1.75rem 0;
+  color: var(--text-primary);
 }

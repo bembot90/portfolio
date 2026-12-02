@@ -1,0 +1,81 @@
+---
+index: "01"
+order: 1
+featured: true
+sculpture: "tinytown"
+title: "Tinytown"
+summary: "Hyperlocal neighborhood chat app built end-to-end with Flutter, Rust + Axum microservices, gRPC, and SurrealDB."
+role: "Founder, Design & Eng"
+period: "2020–PRESENT"
+year: "2020–NOW"
+stack: "Flutter · Rust · Axum · gRPC · SurrealDB"
+discipline: "Founder · Product · Engineering"
+liveUrl: "https://about.tinytown.app"
+liveLabel: "tinytown.app"
+coverImage: "/projects/tinytown/website.png"
+---
+
+## Overview
+
+Tinytown is a hyperlocal chat app that I’ve been working on since 2020. As a solo founder, the work I’ve done on Tinytown encompasses all areas of business and product development—from legal and marketing to brand identity, interaction motion, and full-stack engineering.
+
+The start of this project marks the beginning of my journey in becoming a software engineer. Most of what I’ve learned in the past five years about software architecture and systems design has been with the purpose of building Tinytown.
+
+<ImageLightbox
+  src="/projects/tinytown/website.png"
+  alt="Screenshot of the Tinytown website"
+  caption="FIG 01 — TINYTOWN MARKETING WEBSITE"
+/>
+
+## Architecture
+
+The web and mobile apps are built using Flutter while the backend consists of a few microservices built with Rust + Axum and SurrealDB. To tie it all together I’m using gRPC and protobuf following the [Google API design guide](https://cloud.google.com/apis/design).
+
+<ArchitectureDiagram
+  nodes={[
+    { label: "CLIENT", value: "Flutter (iOS · Android · Web)" },
+    { label: "TRANSPORT", value: "gRPC + Protobuf" },
+    { label: "BACKEND", value: "Rust + Axum + SurrealDB" }
+  ]}
+/>
+
+## Brand & Design System
+
+<GalleryGrid
+  items={[
+    {
+      src: "/projects/tinytown/assets.png",
+      alt: "Tinytown marketing assets (app icon, logo, cover image)",
+      caption: "FIG 02 — BRAND ASSETS, APP ICON & COVER"
+    },
+    {
+      src: "/projects/tinytown/style.png",
+      alt: "Tinytown style guide with color and fonts",
+      caption: "FIG 03 — TYPOGRAPHY & COLOR SYSTEM"
+    }
+  ]}
+/>
+
+## Core Product Flows
+
+<TwoColumnImage
+  src="/projects/tinytown/shouts.gif"
+  alt="GIF of the Tinytown app showing how to create Shouts"
+  title="Shouts"
+  description="Shouts are geotagged little messages that only users nearby can see."
+/>
+
+<TwoColumnImage
+  src="/projects/tinytown/squads.gif"
+  alt="GIF of the Tinytown app showing how to create a Squad"
+  title="Squads"
+  description="Users can create or join Squads that they see on the map."
+  side="right"
+/>
+
+<TwoColumnImage
+  src="/projects/tinytown/messages.gif"
+  alt="GIF of the Tinytown app showing how to send messages"
+  title="Messages"
+  description="Each squad gets a message thread with support for text messages, gifs, and Shouts."
+/>
