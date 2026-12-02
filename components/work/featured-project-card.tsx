@@ -1,22 +1,35 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
 import type { WorkMeta } from '@/lib/content'
 import { MetallicStageClient } from '@/components/three/metallic-stage-client'
+import { HalftoneOverlay } from '@/components/shared/halftone-overlay'
 
 export function FeaturedProjectCard({ project }: { project: WorkMeta }) {
+  const [hovered, setHovered] = useState(false)
+
   return (
     <Link
       href={`/work/${project.slug}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
       className="group flex flex-col overflow-hidden border border-hairline bg-surface transition-colors hover:border-hairline-hover sm:h-[202px] sm:flex-row"
     >
       <div className="relative h-[200px] w-full shrink-0 overflow-hidden border-b border-hairline bg-[#050507] sm:h-[200px] sm:w-[200px] sm:border-b-0 sm:border-r">
         {project.sculpture ? (
-          <MetallicStageClient
-            sculpture={project.sculpture}
-            modelUrl={project.modelUrl}
-            className="h-[200px] w-full sm:w-[200px]"
-          />
+          <>
+            <MetallicStageClient
+              sculpture={project.sculpture}
+              modelUrl={project.modelUrl}
+              className="h-[200px] w-full sm:w-[200px]"
+            />
+            {project.cardImage && (
+              <HalftoneOverlay src={project.cardImage} revealed={hovered} />
+            )}
+          </>
         ) : project.coverImage ? (
           <img
             src={project.coverImage}

@@ -72,7 +72,7 @@ export default async function CaseStudyPage({
                   href={meta.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-hairline bg-canvas px-4 py-2 text-mono-meta text-ink transition-colors hover:border-hairline-strong hover:bg-surface"
+                  className="border border-hairline bg-canvas px-5 py-3 text-mono-meta text-ink transition-colors hover:border-hairline-strong hover:bg-surface"
                 >
                   {meta.liveLabel ?? 'See live'} ↗
                 </a>
@@ -80,52 +80,87 @@ export default async function CaseStudyPage({
             </div>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <span className="text-mono-label text-ink-muted">
-              CASE STUDY · {meta.index}
-            </span>
-            <h1 className="text-display-hero text-ink">{meta.title}</h1>
-            <p className="max-w-[780px] text-[18px] leading-7 text-ink-secondary">
-              {meta.summary}
-            </p>
-          </div>
+          {meta.sculpture ? (
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-stretch">
+              <div className="flex min-w-0 flex-1 flex-col gap-4">
+                <div className="flex flex-col gap-3">
+                  <h1 className="text-display-hero text-ink">{meta.title}</h1>
+                  <p className="text-[18px] leading-7 text-ink-secondary">
+                    {meta.summary}
+                  </p>
+                </div>
 
-          {/* Interactive 3D Hero Stage (for featured works) */}
-          {meta.sculpture && (
-            <div className="relative h-[380px] w-full overflow-hidden border border-hairline bg-[#050507] sm:h-[460px]">
-              <MetallicStageClient
-                sculpture={meta.sculpture}
-                modelUrl={meta.modelUrl}
-                interactiveOrbit
-                className="h-full w-full"
-              />
-              <div className="pointer-events-none absolute bottom-4 right-4 border border-white/15 bg-black/80 px-3.5 py-2 text-mono-label text-zinc-300">
-                DRAG TO ORBIT · THREE.JS PBR
+                {/* Vertical Stacked Metadata Strip */}
+                <div className="flex w-full flex-col border border-hairline bg-surface">
+                  {[
+                    { label: 'ROLE', value: meta.role },
+                    { label: 'TIMELINE', value: meta.period },
+                    { label: 'STACK', value: meta.stack },
+                    { label: 'DISCIPLINE', value: meta.discipline },
+                  ].map((spec, idx) => (
+                    <div
+                      key={spec.label}
+                      className={`flex flex-col gap-1.5 px-6 py-3 ${
+                        idx < 3 ? 'border-b border-hairline' : ''
+                      }`}
+                    >
+                      <span className="text-mono-label text-ink-muted">
+                        {spec.label}
+                      </span>
+                      <span className="text-[13px] leading-5 text-ink">
+                        {spec.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Interactive 3D Hero Stage */}
+              <div className="relative h-[360px] w-full shrink-0 overflow-hidden border border-hairline bg-[#050507] sm:h-[420px] lg:h-auto lg:min-h-[420px] lg:w-[48%] lg:max-w-[570px] lg:self-stretch">
+                <MetallicStageClient
+                  sculpture={meta.sculpture}
+                  modelUrl={meta.modelUrl}
+                  interactiveOrbit
+                  cameraZ={4.3}
+                  className="h-full w-full"
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-3">
+                <h1 className="text-display-hero text-ink">{meta.title}</h1>
+                <p className="max-w-[780px] text-[18px] leading-7 text-ink-secondary">
+                  {meta.summary}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 border border-hairline bg-surface sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { label: 'ROLE', value: meta.role },
+                  { label: 'TIMELINE', value: meta.period },
+                  { label: 'STACK', value: meta.stack },
+                  { label: 'DISCIPLINE', value: meta.discipline },
+                ].map((spec, idx) => (
+                  <div
+                    key={spec.label}
+                    className={`flex flex-col gap-1.5 px-6 py-4 ${
+                      idx < 3
+                        ? 'border-b border-hairline lg:border-b-0 lg:border-r'
+                        : ''
+                    }`}
+                  >
+                    <span className="text-mono-label text-ink-muted">
+                      {spec.label}
+                    </span>
+                    <span className="text-[13px] leading-5 text-ink">
+                      {spec.value}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           )}
-
-          {/* 4-Column Swiss Metadata Grid */}
-          <div className="grid grid-cols-1 border border-hairline bg-surface sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { label: 'ROLE', value: meta.role },
-              { label: 'TIMELINE', value: meta.period },
-              { label: 'STACK', value: meta.stack },
-              { label: 'DISCIPLINE', value: meta.discipline },
-            ].map((spec, idx) => (
-              <div
-                key={spec.label}
-                className={`flex flex-col gap-1.5 px-6 py-5 ${
-                  idx < 3 ? 'border-b border-hairline lg:border-b-0 lg:border-r' : ''
-                }`}
-              >
-                <span className="text-mono-label text-ink-muted">
-                  {spec.label}
-                </span>
-                <span className="text-[13px] text-ink">{spec.value}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

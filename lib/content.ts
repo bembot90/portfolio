@@ -30,6 +30,7 @@ export type WorkMeta = {
   sculpture?: SculptureKind
   modelUrl?: string
   coverImage?: string
+  cardImage?: string
 }
 
 export type WorkEntry = {
@@ -145,6 +146,7 @@ export function getAllWork(): WorkMeta[] {
       sculpture: data.sculpture as SculptureKind | undefined,
       modelUrl: data.modelUrl ? String(data.modelUrl) : undefined,
       coverImage: data.coverImage ? String(data.coverImage) : undefined,
+      cardImage: data.cardImage ? String(data.cardImage) : undefined,
     } satisfies WorkMeta
   })
 
@@ -181,6 +183,7 @@ export function getWorkBySlug(slug: string): WorkEntry | null {
     sculpture: data.sculpture as SculptureKind | undefined,
     modelUrl: data.modelUrl ? String(data.modelUrl) : undefined,
     coverImage: data.coverImage ? String(data.coverImage) : undefined,
+    cardImage: data.cardImage ? String(data.cardImage) : undefined,
   }
   return {
     meta,
@@ -234,6 +237,7 @@ export function getPostBySlug(slug: string): BlogEntry | null {
     bskyPostUrl: data.bskyPostUrl ? String(data.bskyPostUrl) : undefined,
     draft: Boolean(data.draft),
   }
+  if (meta.draft) return null
   return {
     meta,
     content,

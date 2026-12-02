@@ -1,56 +1,59 @@
-'use client'
+"use client";
 
-import Link from 'next/link'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Search } from 'lucide-react'
-import type { BlogMeta } from '@/lib/content'
-import { HeartIcon } from '@/components/icons/heart-icon'
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Search } from "lucide-react";
+import type { BlogMeta } from "@/lib/content";
+import { HeartIcon } from "@/components/icons/heart-icon";
 
 export type BlogPostWithStats = BlogMeta & {
-  bskyReplies: number | null
-  bskyLikes: number | null
-}
+  bskyReplies: number | null;
+  bskyLikes: number | null;
+};
 
 export function BlogIndexClient({ posts }: { posts: BlogPostWithStats[] }) {
-  const [query, setQuery] = useState('')
-  const [activeTag, setActiveTag] = useState<string>('ALL')
-  const inputRef = useRef<HTMLInputElement>(null)
+  const [query, setQuery] = useState("");
+  const [activeTag, setActiveTag] = useState<string>("ALL");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const isEmpty = posts.length === 0;
 
   useEffect(() => {
+    if (isEmpty) return;
     const onKey = (e: KeyboardEvent) => {
       if (
-        e.key === '/' &&
-        document.activeElement?.tagName !== 'INPUT' &&
-        document.activeElement?.tagName !== 'TEXTAREA'
+        e.key === "/" &&
+        document.activeElement?.tagName !== "INPUT" &&
+        document.activeElement?.tagName !== "TEXTAREA"
       ) {
-        e.preventDefault()
-        inputRef.current?.focus()
+        e.preventDefault();
+        inputRef.current?.focus();
       }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isEmpty]);
 
   const allTags = useMemo(() => {
-    const set = new Set<string>()
+    const set = new Set<string>();
     for (const p of posts) {
-      for (const t of p.tags) set.add(t)
+      for (const t of p.tags) set.add(t);
     }
-    return ['ALL', ...Array.from(set)]
-  }, [posts])
+    return ["ALL", ...Array.from(set)];
+  }, [posts]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = query.trim().toLowerCase();
     return posts.filter((p) => {
-      const matchesTag = activeTag === 'ALL' || p.tags.includes(activeTag)
+      const matchesTag = activeTag === "ALL" || p.tags.includes(activeTag);
       const matchesQuery =
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.excerpt.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q))
-      return matchesTag && matchesQuery
-    })
-  }, [posts, query, activeTag])
+        p.tags.some((t) => t.toLowerCase().includes(q));
+      return matchesTag && matchesQuery;
+    });
+  }, [posts, query, activeTag]);
 
   return (
     <>
@@ -61,9 +64,7 @@ export function BlogIndexClient({ posts }: { posts: BlogPostWithStats[] }) {
             <div className="flex flex-col gap-3">
               <h1 className="text-display-hero text-ink">WRITING</h1>
               <p className="max-w-[700px] text-[18px] leading-7 text-ink-secondary">
-                Thoughts on UX engineering, tactile web interaction, Three.js
-                lighting, and building software solo from first sketch to Rust
-                backend.
+                My thoughts on design, engineering, and building software.
               </p>
             </div>
 
@@ -75,56 +76,88 @@ export function BlogIndexClient({ posts }: { posts: BlogPostWithStats[] }) {
             </a>
           </div>
 
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-            {/* Search Input */}
-            <div className="flex w-full max-w-[400px] items-center justify-between gap-3 border border-hairline bg-surface px-4 py-2.5 focus-within:border-hairline-strong">
-              <div className="flex flex-1 items-center gap-2.5">
-                <Search className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
-                <input
-                  ref={inputRef}
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search essays, topics, or code..."
-                  aria-label="Search blog posts"
-                  className="w-full bg-transparent text-[15px] text-ink placeholder:text-ink-muted focus:outline-none"
-                />
+          {!isEmpty && (
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+              {/* Search Input */}
+              <div className="flex w-full max-w-[400px] items-center justify-between gap-3 border border-hairline bg-surface px-4 py-2.5 focus-within:border-hairline-strong">
+                <div className="flex flex-1 items-center gap-2.5">
+                  <Search className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
+                  <input
+                    ref={inputRef}
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search essays, topics, or code..."
+                    aria-label="Search blog posts"
+                    className="w-full bg-transparent text-[15px] text-ink placeholder:text-ink-muted focus:outline-none"
+                  />
+                </div>
+                <kbd className="border border-hairline bg-canvas px-1.5 py-0.5 text-mono-meta text-ink-muted">
+                  /
+                </kbd>
               </div>
-              <kbd className="border border-hairline bg-canvas px-1.5 py-0.5 text-mono-meta text-ink-muted">
-                /
-              </kbd>
-            </div>
 
-            {/* Tag Filters */}
-            <div className="flex flex-wrap items-center gap-2">
-              {allTags.map((tag) => {
-                const isAct = activeTag === tag
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => setActiveTag(tag)}
-                    className={`cursor-pointer border border-hairline px-3 py-2 text-mono-label transition-colors ${
-                      isAct
-                        ? 'bg-inverse text-ink-inverse'
-                        : 'bg-surface text-ink-secondary hover:border-hairline-strong hover:text-ink'
-                    }`}
-                  >
-                    {tag === 'ALL' ? `ALL (${posts.length})` : tag}
-                  </button>
-                )
-              })}
+              {/* Tag Filters */}
+              <div className="flex flex-wrap items-center gap-2">
+                {allTags.map((tag) => {
+                  const isAct = activeTag === tag;
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => setActiveTag(tag)}
+                      className={`cursor-pointer border border-hairline px-3 py-2 text-mono-label transition-colors ${
+                        isAct
+                          ? "bg-inverse text-ink-inverse"
+                          : "bg-surface text-ink-secondary hover:border-hairline-strong hover:text-ink"
+                      }`}
+                    >
+                      {tag === "ALL" ? `ALL (${posts.length})` : tag}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
       {/* Filtered Article List */}
       <section>
         <div className="mx-auto w-full max-w-[1440px] px-6 pb-22 sm:px-12 lg:px-32">
-          {filtered.length === 0 ? (
+          {isEmpty ? (
+            <div className="flex flex-col gap-6 border border-hairline bg-surface p-8 sm:p-12">
+              <div className="flex max-w-[580px] flex-col gap-3">
+                <span className="text-mono-label text-ink-muted">
+                  STAY TUNED · 0 POSTS
+                </span>
+                <h2 className="text-display-card text-ink">
+                  NOTHING PUBLISHED JUST YET.
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="https://bsky.app/profile/bembot.bsky.social"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-hairline bg-canvas px-4 py-2.5 text-mono-meta text-ink transition-colors hover:border-hairline-strong hover:bg-elevated"
+                >
+                  Follow on Bluesky ↗
+                </a>
+                <Link
+                  href="/work"
+                  className="border border-hairline bg-canvas px-4 py-2.5 text-mono-meta text-ink-secondary transition-colors hover:border-hairline-strong hover:bg-elevated hover:text-ink"
+                >
+                  Browse Work →
+                </Link>
+              </div>
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="border border-hairline bg-surface p-10 text-center text-[15px] text-ink-secondary">
-              No essays match “{query}”.
+              {query.trim()
+                ? `No essays match “${query}”.`
+                : `No essays tagged ${activeTag}.`}
             </div>
           ) : (
             <div className="border border-hairline">
@@ -133,7 +166,7 @@ export function BlogIndexClient({ posts }: { posts: BlogPostWithStats[] }) {
                   key={post.slug}
                   href={`/blog/${post.slug}`}
                   className={`group flex flex-col gap-4 bg-canvas p-6 transition-colors hover:bg-surface md:flex-row md:items-start md:gap-8 ${
-                    idx < filtered.length - 1 ? 'border-b border-hairline' : ''
+                    idx < filtered.length - 1 ? "border-b border-hairline" : ""
                   }`}
                 >
                   <div className="flex shrink-0 flex-row gap-4 md:w-36 md:flex-col md:gap-1.5">
@@ -180,5 +213,5 @@ export function BlogIndexClient({ posts }: { posts: BlogPostWithStats[] }) {
         </div>
       </section>
     </>
-  )
+  );
 }

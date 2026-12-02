@@ -19,7 +19,7 @@ export function CopyUrlButton() {
     <button
       type="button"
       onClick={handleCopy}
-      className="cursor-pointer border border-hairline bg-canvas px-4 py-2 text-mono-meta text-ink transition-colors hover:border-hairline-strong hover:bg-surface"
+      className="cursor-pointer border border-hairline bg-canvas px-5 py-3 text-mono-meta text-ink transition-colors hover:border-hairline-strong hover:bg-surface"
     >
       {copied ? 'Copied ✓' : 'Copy URL'}
     </button>
