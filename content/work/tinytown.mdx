@@ -5,78 +5,85 @@ featured: true
 sculpture: "tinytown"
 modelUrl: "/models/tinytown.glb"
 title: "Tinytown"
-summary: "Hyperlocal neighborhood chat app built end-to-end with Flutter, Rust + Axum microservices, gRPC, and SurrealDB."
+summary: "Hyperlocal neighborhood chat app built with Flutter, Rust microservices, bidirectional gRPC, and Postgres."
 role: "Founder, Design & Eng"
 period: "2020–PRESENT"
 year: "2020–NOW"
-stack: "Flutter · Rust · Axum · gRPC · SurrealDB"
+stack: "Flutter · Rust · gRPC · Postgres · Fly.io"
 discipline: "Founder · Product · Engineering"
 liveUrl: "https://about.tinytown.app"
 liveLabel: "tinytown.app"
-coverImage: "/projects/tinytown/website.png"
+coverImage: "/projects/tinytown/hero.png"
 ---
 
 ## Overview
 
-Tinytown is a hyperlocal chat app that I’ve been working on since 2020. As a solo founder, the work I’ve done on Tinytown encompasses all areas of business and product development—from legal and marketing to brand identity, interaction motion, and full-stack engineering.
+Tinytown is a hyperlocal neighborhood chat app I’ve been building since 2020. The app is designed from the ground up to help neighbors get to know each other away from algorithmic feeds and doomscrolling. As a solo founder, my work spans every layer of the product: brand identity, 3D art direction, custom design system, local-first cross-platform apps, distributed Rust backend, and infrastructure.
 
-The start of this project marks the beginning of my journey in becoming a software engineer. Most of what I’ve learned in the past five years about software architecture and systems design has been with the purpose of building Tinytown.
+This project also marks the start of my path into software engineering. Almost everything I’ve learned about distributed systems, local-first sync, and API design has come from building Tinytown end to end.
+
+The iOS, Android, and Web clients are built in **Flutter** with a custom sync engine inspired by [Linear's](https://linear.app/now/scaling-the-linear-sync-engine) that handles all the complexity of caching and sending data to the server. On the backend, four **Rust** microservices (`api`, `gateway`, `workers`, and `shortener`) use **gRPC + Protobuf** to talk to each other and stream live updates down to the client.
 
 <ImageLightbox
-  src="/projects/tinytown/website.png"
-  alt="Screenshot of the Tinytown website"
-  caption="FIG 01 — TINYTOWN MARKETING WEBSITE"
-/>
-
-## Architecture
-
-The web and mobile apps are built using Flutter while the backend consists of a few microservices built with Rust + Axum and SurrealDB. To tie it all together I’m using gRPC and protobuf following the [Google API design guide](https://cloud.google.com/apis/design).
-
-<ArchitectureDiagram
-  nodes={[
-    { label: "CLIENT", value: "Flutter (iOS · Android · Web)" },
-    { label: "TRANSPORT", value: "gRPC + Protobuf" },
-    { label: "BACKEND", value: "Rust + Axum + SurrealDB" }
-  ]}
+  src="/projects/tinytown/hero.png"
+  alt="Three iPhone screens showing Tinytown's Green Lake map, Sourdough Club chat with an inline event card, and Green Lake Block Party event details"
+  caption="FIG 01 — TINYTOWN ON IOS: NEIGHBORHOOD MAP, SQUAD CHAT & LIVE EVENTS"
 />
 
 ## Brand & Design System
+
+Tinytown pairs playful neighborhood illustrations with a strict token-driven UI system. On the typography side, **Optic** anchors display headlines and town titles, **Omnes** handles dense chat threads and metadata, and a dynamic color system lets every squad derive its own theme from a single seed color.
 
 <GalleryGrid
   items={[
     {
       src: "/projects/tinytown/assets.png",
-      alt: "Tinytown marketing assets (app icon, logo, cover image)",
-      caption: "FIG 02 — BRAND ASSETS, APP ICON & COVER"
+      alt: "Tinytown brand assets including the 3D app icon, stacked wordmark, and hand-illustrated island artwork",
+      caption: "FIG 02 — APP ICON, WORDMARK & ISLAND ARTWORK",
     },
     {
       src: "/projects/tinytown/style.png",
-      alt: "Tinytown style guide with color and fonts",
-      caption: "FIG 03 — TYPOGRAPHY & COLOR SYSTEM"
-    }
+      alt: "Tinytown typography system featuring Optic and Omnes alongside the 9-hue 12-step SeedColor palette",
+      caption: "FIG 03 — OPTIC & OMNES TYPOGRAPHY · DYNAMIC SEEDCOLOR SYSTEM",
+    },
   ]}
 />
 
 ## Core Product Flows
 
 <TwoColumnImage
-  src="/projects/tinytown/shouts.gif"
-  alt="GIF of the Tinytown app showing how to create Shouts"
-  title="Shouts"
-  description="Shouts are geotagged little messages that only users nearby can see."
+  src="/projects/tinytown/map.mp4"
+  alt="Screen recording of exploring Seattle neighborhoods on the Tinytown map, panning across proximity boundaries, and joining Board Game Night"
+  title="Neighborhood Map"
+  description="Explore nearby towns and squads anchored to real places. Proximity verification keeps communities grounded in the neighborhood while letting you preview and join local squads right from the map."
 />
 
 <TwoColumnImage
-  src="/projects/tinytown/squads.gif"
-  alt="GIF of the Tinytown app showing how to create a Squad"
-  title="Squads"
-  description="Users can create or join Squads that they see on the map."
+  src="/projects/tinytown/squads.mp4"
+  alt="Screen recording of browsing Green Lake squads, switching between dynamically themed squad chats, and creating a new squad"
+  title="Dynamic Themes"
+  description="Every squad picks an emoji and seed color that dynamically themes its chat bubbles, buttons, and event cards."
   side="right"
 />
 
 <TwoColumnImage
-  src="/projects/tinytown/messages.gif"
-  alt="GIF of the Tinytown app showing how to send messages"
-  title="Messages"
-  description="Each squad gets a message thread with support for text messages, gifs, and Shouts."
+  src="/projects/tinytown/chat.mp4"
+  alt="Screen recording of real-time chat in Sourdough Club with neighbor avatars, emoji reactions, message sending, and direct messages"
+  title="Chat & Reactions"
+  description="Neighbors can react with emojis, jump quickly between squads, and message each other directly."
+/>
+
+<TwoColumnImage
+  src="/projects/tinytown/events.mp4"
+  alt="Screen recording of RSVPing to Green Lake Block Party, inspecting attendee lists and map coordinates, and creating a new event"
+  title="Events & RSVPs"
+  description="Create an event right from the chat thread, see who is coming, and get updates when an event is coming up."
+  side="right"
+/>
+
+<TwoColumnImage
+  src="/projects/tinytown/photos.mp4"
+  alt="Screen recording of swiping through a stacked multi-photo puppy gallery in Dog Park Crew, viewing full-screen, and replying with a GIF"
+  title="Media & Reactions"
+  description="Each squad has a message thread with support for text messages, photos, and GIF reactions."
 />

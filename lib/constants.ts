@@ -36,7 +36,7 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     company: 'Tinytown & Independent',
     role: 'Founder · UX Design Engineer',
     details:
-      'Founded and solo-built Tinytown (hyperlocal neighbor chat in Flutter, Rust + Axum, gRPC, SurrealDB) alongside lickerboard. Partnered with teams including Quilt, TaxCredit.ai, Passpaw, and Zagaran across brand, product UX, and production engineering.',
+      'Founded and solo-built Tinytown (hyperlocal neighbor chat in local-first Flutter, Rust, gRPC, and Postgres) alongside lickerboard. Partnered with teams including Quilt, TaxCredit.ai, Passpaw, and Zagaran across brand, product UX, and production engineering.',
     skills: ['Flutter', 'Rust', 'Next.js', 'Figma', 'Brand + Strategy'],
   },
   {
@@ -124,13 +124,13 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
           'Cross-platform mobile and web client architecture for Tinytown.',
       },
       {
-        name: 'Rust · Axum · gRPC',
+        name: 'Rust · Tonic · gRPC',
         description: 'Low-latency backend microservices and protobuf contracts.',
       },
       {
-        name: 'SurrealDB & Docker',
+        name: 'Postgres · PostGIS · Docker',
         description:
-          'Graph + document persistence and reproducible local containers.',
+          'Geospatial persistence, real-time notifications, and reproducible local containers.',
       },
     ],
   },

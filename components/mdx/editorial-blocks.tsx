@@ -13,7 +13,7 @@ export function Callout({
       <div className="w-[3px] shrink-0 bg-hairline-strong" />
       <div className="flex flex-col gap-1.5 px-5 py-4">
         <span className="text-mono-label text-ink">{title}</span>
-        <div className="text-[13px] leading-5 text-ink-secondary">{children}</div>
+        <div className="text-[15px] leading-6 text-ink-prose">{children}</div>
       </div>
     </aside>
   )
@@ -54,18 +54,38 @@ export function TwoColumnImage({
   description: string
   side?: 'left' | 'right'
 }) {
+  const isVideo = /\.(mp4|webm)$/i.test(src)
+
   return (
     <div
       className={`not-prose my-10 grid grid-cols-1 items-center gap-8 border border-hairline bg-surface p-6 md:grid-cols-2 ${
         side === 'right' ? 'md:[&>*:first-child]:order-2' : ''
       }`}
     >
-      <div className="overflow-hidden border border-hairline bg-elevated">
-        <img src={src} alt={alt} className="w-full object-cover" />
-      </div>
+      {isVideo ? (
+        <div className="flex items-center justify-center border border-hairline bg-elevated px-6 py-8">
+          <div className="w-full max-w-[260px] rounded-[36px] bg-[#161B24] p-[7px] shadow-[0_24px_48px_rgba(0,0,0,0.28)] ring-1 ring-white/10">
+            <div className="overflow-hidden rounded-[30px] bg-white">
+              <video
+                src={src}
+                aria-label={alt}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="block w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="overflow-hidden border border-hairline bg-elevated">
+          <img src={src} alt={alt} className="w-full object-cover" />
+        </div>
+      )}
       <div className="flex flex-col gap-2">
         <h3 className="text-display-sub text-ink">{title}</h3>
-        <p className="text-[15px] leading-6 text-ink-secondary">{description}</p>
+        <p className="text-[17px] leading-7 text-ink-prose">{description}</p>
       </div>
     </div>
   )
