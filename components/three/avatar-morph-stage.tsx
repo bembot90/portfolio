@@ -18,9 +18,11 @@ type PointerState = {
  * scaled cleanly regardless of container pixel dimensions.
  */
 function IsometricCameraRig({ viewSize }: { viewSize: number }) {
-  const { camera, size } = useThree()
+  const get = useThree((s) => s.get)
+  const size = useThree((s) => s.size)
 
   useEffect(() => {
+    const { camera } = get()
     camera.position.set(4.2, 3.0, 4.2)
     camera.lookAt(0, 0, 0)
     if ((camera as THREE.OrthographicCamera).isOrthographicCamera) {
@@ -28,7 +30,7 @@ function IsometricCameraRig({ viewSize }: { viewSize: number }) {
       ortho.zoom = Math.min(size.width, size.height) / viewSize
       ortho.updateProjectionMatrix()
     }
-  }, [camera, size.width, size.height, viewSize])
+  }, [get, size.width, size.height, viewSize])
 
   return null
 }
@@ -56,14 +58,13 @@ function ClayMorphMesh({
 }) {
   const { scene } = useGLTF(modelUrl)
   const groupRef = useRef<THREE.Group>(null)
-  const morphUniformRef = useRef<{ value: number }>({ value: morphRef.current })
+  const morphUniformRef = useRef<{ value: number }>({ value: 0 })
   const originUniformRef = useRef<{ value: THREE.Vector3 }>({
     value: new THREE.Vector3(0.4, 0.2, 0.6),
   })
-  const materialsRef = useRef<THREE.MeshStandardMaterial[]>([])
   const tmpLocalRef = useRef(new THREE.Vector3())
 
-  const clonedScene = useMemo(() => {
+  const { clonedScene, materials } = useMemo(() => {
     const clone = scene.clone(true)
     const mats: THREE.MeshStandardMaterial[] = []
 
@@ -140,17 +141,21 @@ function ClayMorphMesh({
       }
     })
 
-    materialsRef.current = mats
-    return clone
+    clone.userData.morphMaterials = mats
+    return { clonedScene: clone, materials: mats }
   }, [scene])
 
   useEffect(() => {
+    morphUniformRef.current.value = morphRef.current
+  }, [morphRef])
+
+  useEffect(() => {
     return () => {
-      for (const mat of materialsRef.current) {
+      for (const mat of materials) {
         mat.dispose()
       }
     }
-  }, [clonedScene])
+  }, [materials])
 
   const handleSurfacePointer = (e: ThreeEvent<PointerEvent>) => {
     const g = groupRef.current
@@ -193,13 +198,18 @@ function ClayMorphMesh({
       }
     }
 
-    for (const mat of materialsRef.current) {
-      mat.metalness = THREE.MathUtils.lerp(0.0, 0.08, m)
-      mat.envMapIntensity = THREE.MathUtils.lerp(0.35, 1.25, m)
+    const g = groupRef.current
+    const mats = g?.children[0]?.userData.morphMaterials as
+      | THREE.MeshStandardMaterial[]
+      | undefined
+    if (mats) {
+      for (const mat of mats) {
+        mat.metalness = THREE.MathUtils.lerp(0.0, 0.08, m)
+        mat.envMapIntensity = THREE.MathUtils.lerp(0.35, 1.25, m)
+      }
     }
 
     // Completely still at rest; gentle cursor-following tilt on hover (skipped when OrbitControls owns rotation)
-    const g = groupRef.current
     if (g && !interactiveOrbit) {
       const rotSpeed = Math.min(1, dt * 6.0)
       const targetRotY =

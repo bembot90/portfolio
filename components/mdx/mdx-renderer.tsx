@@ -32,6 +32,7 @@ export function MdxRenderer({ source }: { source: string }) {
         source={source}
         components={mdxComponents}
         options={{
+          blockJS: false,
           mdxOptions: {
             remarkPlugins: [remarkGfm],
             rehypePlugins: [
