@@ -149,7 +149,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
       {
         name: 'Custom Mechanical Keyboard',
         description:
-          'Tactile switches that inspired the subtle UI click sounds.',
+          'Tactile switches tuned for long design and coding sessions.',
       },
     ],
   },

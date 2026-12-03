@@ -5,7 +5,7 @@ import { EMAIL } from "@/lib/constants";
 import { FeaturedProjectCard } from "@/components/work/featured-project-card";
 import { ExperienceAccordion } from "@/components/work/experience-accordion";
 import { HeartIcon } from "@/components/icons/heart-icon";
-import { DitherPortrait } from "@/components/shared/dither-portrait";
+import { AvatarMorphStageClient } from "@/components/three/avatar-morph-stage-client";
 
 export default async function HomePage() {
   const featuredWork = getFeaturedWork();
@@ -23,19 +23,17 @@ export default async function HomePage() {
         <div className="mx-auto flex w-full max-w-[1440px] flex-col-reverse items-start justify-between gap-10 px-6 py-16 sm:px-12 md:py-[72px] lg:flex-row lg:items-center lg:gap-12 lg:px-32">
           <div className="flex w-full max-w-[740px] flex-col gap-3">
             <div className="flex flex-col gap-1">
-              <h1 className="text-display-card text-ink">
-                ALBERTO VILDOSOLA
-              </h1>
+              <h1 className="text-display-card text-ink">ALBERTO VILDOSOLA</h1>
               <span className="text-mono-label text-ink-muted">
                 UPDATED DEC 2, 2026
               </span>
             </div>
 
             <div className="space-y-3 text-[15px] leading-6 text-ink-secondary">
-              <p>I was born in Cuba and now live in Seattle.</p>
               <p>
-                I’m currently a freelance UX Design Engineer advising startups
-                and building products like{" "}
+                Hola! I’m Alberto, a Cuban design engineer currently living in
+                Seattle. I’m currently advising startups and building products
+                like{" "}
                 <Link
                   href="/work/tinytown"
                   className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
@@ -54,8 +52,7 @@ export default async function HomePage() {
                 .
               </p>
               <p>
-                Previously, I was a Senior UX Designer at Google, where I led
-                design for{" "}
+                Previously, I was a designer at Google, where I led design for{" "}
                 <Link
                   href="/work/keep"
                   className="text-ink underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
@@ -141,9 +138,8 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <DitherPortrait
-            src="/me-hero.jpg"
-            alt="Portrait of Alberto Vildosola"
+          <AvatarMorphStageClient
+            modelUrl="/models/avatar.glb"
             className="h-[220px] w-[220px] sm:h-[260px] sm:w-[260px] lg:h-[320px] lg:w-[320px]"
           />
         </div>

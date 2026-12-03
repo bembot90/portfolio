@@ -7,6 +7,8 @@ import { CopyUrlButton } from '@/components/shared/copy-url-button'
 import { StickyToc } from '@/components/shared/sticky-toc'
 import { MdxRenderer } from '@/components/mdx/mdx-renderer'
 import { MetallicStageClient } from '@/components/three/metallic-stage-client'
+import { AvatarMorphStageClient } from '@/components/three/avatar-morph-stage-client'
+import { WORK_MODEL_CONFIG } from '@/lib/work-models'
 
 export function generateStaticParams() {
   return getAllWork().map((w) => ({ slug: w.slug }))
@@ -80,87 +82,73 @@ export default async function CaseStudyPage({
             </div>
           </div>
 
-          {meta.sculpture ? (
-            <div className="flex flex-col gap-8 lg:flex-row lg:items-stretch">
-              <div className="flex min-w-0 flex-1 flex-col gap-4">
-                <div className="flex flex-col gap-3">
-                  <h1 className="text-display-hero text-ink">{meta.title}</h1>
-                  <p className="text-[18px] leading-7 text-ink-secondary">
-                    {meta.summary}
-                  </p>
-                </div>
-
-                {/* Vertical Stacked Metadata Strip */}
-                <div className="flex w-full flex-col border border-hairline bg-surface">
-                  {[
-                    { label: 'ROLE', value: meta.role },
-                    { label: 'TIMELINE', value: meta.period },
-                    { label: 'STACK', value: meta.stack },
-                    { label: 'DISCIPLINE', value: meta.discipline },
-                  ].map((spec, idx) => (
-                    <div
-                      key={spec.label}
-                      className={`flex flex-col gap-1.5 px-6 py-3 ${
-                        idx < 3 ? 'border-b border-hairline' : ''
-                      }`}
-                    >
-                      <span className="text-mono-label text-ink-muted">
-                        {spec.label}
-                      </span>
-                      <span className="text-[13px] leading-5 text-ink">
-                        {spec.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Interactive 3D Hero Stage */}
-              <div className="relative h-[360px] w-full shrink-0 overflow-hidden border border-hairline bg-[#050507] sm:h-[420px] lg:h-auto lg:min-h-[420px] lg:w-[48%] lg:max-w-[570px] lg:self-stretch">
-                <MetallicStageClient
-                  sculpture={meta.sculpture}
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              {meta.modelUrl ? (
+                <AvatarMorphStageClient
                   modelUrl={meta.modelUrl}
-                  interactiveOrbit
-                  cameraZ={4.3}
-                  className="h-full w-full"
+                  isometric
+                  viewSize={WORK_MODEL_CONFIG[meta.slug]?.viewSize ?? 2.9}
+                  baseRotationX={
+                    WORK_MODEL_CONFIG[meta.slug]?.baseRotationX ?? 0
+                  }
+                  baseRotationY={
+                    WORK_MODEL_CONFIG[meta.slug]?.baseRotationY ?? 0
+                  }
+                  modelPosition={[0, 0, 0]}
+                  rimColors={
+                    WORK_MODEL_CONFIG[meta.slug]?.rimColors ?? [
+                      '#38bdf8',
+                      '#fb7185',
+                    ]
+                  }
+                  ariaLabel={`Interactive 3D sculpture for ${meta.title}`}
+                  className="h-[200px] w-[200px]"
                 />
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-col gap-6">
-              <div className="flex flex-col gap-3">
+              ) : meta.sculpture ? (
+                <div className="relative h-[200px] w-[200px] shrink-0 overflow-hidden bg-[#050507]">
+                  <MetallicStageClient
+                    sculpture={meta.sculpture}
+                    cameraZ={4.7}
+                    className="h-full w-full"
+                  />
+                </div>
+              ) : null}
+
+              <div className="flex min-w-0 flex-1 flex-col gap-3">
                 <h1 className="text-display-hero text-ink">{meta.title}</h1>
                 <p className="max-w-[780px] text-[18px] leading-7 text-ink-secondary">
                   {meta.summary}
                 </p>
               </div>
-
-              <div className="grid grid-cols-1 border border-hairline bg-surface sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  { label: 'ROLE', value: meta.role },
-                  { label: 'TIMELINE', value: meta.period },
-                  { label: 'STACK', value: meta.stack },
-                  { label: 'DISCIPLINE', value: meta.discipline },
-                ].map((spec, idx) => (
-                  <div
-                    key={spec.label}
-                    className={`flex flex-col gap-1.5 px-6 py-4 ${
-                      idx < 3
-                        ? 'border-b border-hairline lg:border-b-0 lg:border-r'
-                        : ''
-                    }`}
-                  >
-                    <span className="text-mono-label text-ink-muted">
-                      {spec.label}
-                    </span>
-                    <span className="text-[13px] leading-5 text-ink">
-                      {spec.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
             </div>
-          )}
+
+            {/* 4-Column Horizontal Metadata Strip */}
+            <div className="grid grid-cols-1 border border-hairline bg-surface sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { label: 'ROLE', value: meta.role },
+                { label: 'TIMELINE', value: meta.period },
+                { label: 'STACK', value: meta.stack },
+                { label: 'DISCIPLINE', value: meta.discipline },
+              ].map((spec, idx) => (
+                <div
+                  key={spec.label}
+                  className={`flex flex-col gap-1.5 px-6 py-3 ${
+                    idx < 3
+                      ? 'border-b border-hairline lg:border-b-0 lg:border-r'
+                      : ''
+                  }`}
+                >
+                  <span className="text-mono-label text-ink-muted">
+                    {spec.label}
+                  </span>
+                  <span className="text-[13px] leading-5 text-ink">
+                    {spec.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
